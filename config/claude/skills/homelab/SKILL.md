@@ -67,10 +67,14 @@ Brandon runs a private homelab: four NixOS VMs on Proxmox at home, plus a NAS. T
 
 ### Telemetry — wide events, traces, metrics through one collector
 The app-side shape (one wide event per unit of work, the shared layer, the default field set, the OTLP export edge with a file fallback) is `laws:observability`'s job. This section is only *where it goes on this machine*.
-- **Collector:** `otel.sanctuary.gdn`, OTLP gRPC on `4317`, OTLP HTTP on `4318`. Apps read the address from config (`OTEL_EXPORTER_OTLP_ENDPOINT`), emit OTLP to it, and never know what sits behind it.
+- **Collector:** `otel-collector.sanctuary.gdn`, OTLP gRPC and OTLP HTTP both on `443` (TLS via Caddy, tailnet only). Apps read the address from config (`OTEL_EXPORTER_OTLP_ENDPOINT`: `https://otel-collector.sanctuary.gdn` for HTTP, `otel-collector.sanctuary.gdn:443` for gRPC), emit OTLP to it, and never know what sits behind it.
 - **File fallback:** when the endpoint is unset or unreachable, the export edge appends JSONL to `${XDG_STATE_HOME:-$HOME/.local/state}/<service>/events.jsonl` and counts the drop. Never block or crash the unit of work on telemetry.
 - **Behind the collector:** metrics → VictoriaMetrics (datasource `prometheus`, above); wide events → ClickHouse; traces → Grafana Tempo. All three front in Grafana.
-- **Status:** the collector, ClickHouse, and Tempo are not live yet — `home-observability-66u` in `~/code/home-infra` is the epic. Build the app side against the file fallback now; the address goes live without an app change.
+- **Reading it back:** any tailnet machine reads all three stores with no credentials; the queries for each are in `~/code/home-infra/docs/reading-telemetry.md`. Quick check that your events landed (always bound `Timestamp`):
+  ```bash
+  curl -s -u reader: https://clickhouse.sanctuary.gdn/ --data-binary "SELECT Timestamp, Body FROM otel.otel_logs WHERE ServiceName = '<your-project>' AND Timestamp > now() - INTERVAL 15 MINUTE ORDER BY Timestamp DESC LIMIT 20 FORMAT JSONEachRow"
+  ```
+  An empty metrics result is not a broken export: a labeled counter has no series until it is first incremented. Query a metric your app emits at startup before concluding anything.
 - **Resource attributes:** always set `service.name=<your-project>` and `deployment.environment=prod|dev|local`; they are what every store keys on. Same cardinality rule as VictoriaMetrics for anything that becomes a metric label; events themselves may carry anything.
 
 ### Ollama — local LLM inference (GPU)
