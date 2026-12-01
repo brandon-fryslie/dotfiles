@@ -175,3 +175,5 @@ export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
 # of which route through an interactive shell function. Without this, happy-cli
 # falls back to the upstream cloud default hardcoded in its configuration.ts.
 export HAPPY_SERVER_URL=https://happy-server.sanctuary.gdn
+alias flan="fritter --dangerously-skip-permissions"
+export PATH="/Users/bmf/.hands/bin:$PATH"
