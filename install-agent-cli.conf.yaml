@@ -59,6 +59,7 @@
     ~/.copilot/copilot-instructions.md: config/copilot/copilot-instructions.md
     ~/.copilot/skills/claude-plugin-sync: config/copilot/skills/claude-plugin-sync
     ~/.codex/skills: config/codex/skills
+    ~/.codex/AGENTS.md: config/codex/global-AGENTS.md
     ~/.agents/skills:
       path: config/agents/skills/*
       glob: true
