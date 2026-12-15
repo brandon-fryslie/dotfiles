@@ -17,6 +17,7 @@
     ~/.claude/skills: config/claude/skills
     ~/.claude/CLAUDE.md: config/claude/CLAUDE.md
     ~/.claude/CLAUDE_WORKFLOW.md: config/claude/CLAUDE_WORKFLOW.md
+    ~/.claude/CLAUDE_FROM_BRANDON.md: config/claude/CLAUDE_FROM_BRANDON.md
     ~/.claude/statusline-candybar: config/claude/statusline-candybar
     ~/.config/links-issue-tracker/workflows:
       path: config/links-issue-tracker/workflows
