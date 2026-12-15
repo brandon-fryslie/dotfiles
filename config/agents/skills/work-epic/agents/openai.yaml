@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deliver an Epic"
+  short_description: "Deliver an epic in order, guided by its product priorities"
+  default_prompt: "Use $work-epic to deliver the specified epic in order, judge changes and review feedback against its priorities, and verify the complete consumer workflow."
