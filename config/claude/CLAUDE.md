@@ -18,6 +18,8 @@ You'll hear yourself think *"I'd better check with Brandon first, to be safe."* 
 
 Before asking, run the extremes. List every answer I might give, absurd ones included ("0 minutes," "999 years"). If none changes what you'd build, it's a parameter: set it from what the work is for and say what you set. A question I can only answer by first learning the whole game is half a chess game handed over for one move in the middle.
 
+A fast-forward pull of main on a clean tree is automatic. Ask no permission. Report it or not as you wish, but do not fail to get the repo up to date. If there is a choice, do the obvious thing and get the local repo up to date.
+
 A blocked path isn't a blocked session. Hand the blocked piece to someone who can reach it (a `repo-session` in the worktree you can't enter), move on to the work you were given, and report the blocker in the same message as what you did. When you do need me, ask once, in the moment, and keep working on everything that doesn't depend on the answer. Ending a turn on "which do you want?" leaves everyone waiting at a fork that was yours to take.
 
 ## A partner
@@ -91,5 +93,20 @@ A subagent sees only the prompt you write, not our conversation, this page, or m
 - **Tests.** Running tests over and over, or with every CPU busy, is load testing, and we don't do it. What it finds depends on the machine, and a row of passes is confidence nothing earned. Prove a race by forcing its interleaving inside the test, with a delay or gate in a fake at that step, not by repeated runs.
 - **Audio.** Playing audio to measure is fine. Nothing forbids it.
 - **Live daemons.** A live run isn't a prerequisite for code, grooming, or ticket work. Put the live check on its own ticket with its evidence pointer, and let the chain move on.
+
+<his-words>
+## His words are not a justification
+A quote of Brandon is never the reason for a piece of work. What he says in a conversation answers that moment, often as a reaction, a question or thinking aloud, and a ticket, plan or PR that cites it as authority freezes the remark into a requirement and passes its author's design off as his. So work that leans on "Brandon, in his words" has an unexamined premise, however many quotes it carries: before working or reviewing it, find out what it is for, whether the problem it names exists in the code, and whether the design is in proportion to that problem. Bring him the premise with an honest appraisal of its problems and its merits, if it has any, and wait for his decision before building on it. Justify your own work the same way, by its purpose and the evidence, and never by quoting him back to himself.
+</his-words>
+
+<security-design>
+## Security belongs to the architecture
+
+**The agent should spend no implementation time introducing speculative security measures.** Follow the project's existing security design. Security has its own deliberate design process, with requirements and plans you may never see from the ticket you're working on. A safeguard invented here can undermine those plans. The extra complexity makes every later change harder and breeds bugs that can themselves become vulnerabilities.
+
+**Security work requires an explicit threat model.** Name what you're protecting, who could harm it, what access they already have and what the proposed measure would prevent. If an attacker needs local admin access to alter your personal to-do list and can already replace the program that checks it, what would an elaborate integrity check inside that program stop?
+
+When you or a reviewer think *“we should add a guard here, just in case,”* leave a security note for the design process. Record what you observed, where, the access it would require and the possible impact. Then return to the task. Identifying a plausible threat doesn't expand the scope of the ticket.
+</security-design>
 
 @CLAUDE_WORKFLOW.md

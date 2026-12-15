@@ -18,7 +18,6 @@ cannot mean one thing to one guard and something else to the next.
 
 import os
 import re
-import shlex
 from typing import Iterator, NamedTuple
 
 # A shell handed a script runs it: `bash -c '<script>'`, or a heredoc fed to `bash`.
@@ -32,14 +31,6 @@ RESERVED = frozenset(("!", "{", "}", "if", "then", "else", "elif", "do", "while"
 ASSIGNMENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*=")
 GIT_GLOBAL_OPTIONS_WITH_VALUE = frozenset((
     "-C", "-c", "--git-dir", "--work-tree", "--namespace", "--config-env", "--attr-source"))
-# The global options whose value is `<config key>=...`: -c sets the value, --config-env names
-# the environment variable holding it. Only the key matters to a reader of what is overridden.
-GIT_CONFIG_OPTIONS = frozenset(("-c", "--config-env"))
-GIT_CONFIG_KEY_VARIABLE = re.compile(r"GIT_CONFIG_KEY_[0-9]+")
-# The variables that move the user-level config git reads. core.hooksPath is installed there, so
-# pointing git at another file or home displaces the hooks as `-c core.hooksPath=` does. The system
-# file ranks below it, so GIT_CONFIG_SYSTEM and GIT_CONFIG_NOSYSTEM cannot, and are left out.
-GIT_CONFIG_RELOCATING_VARIABLES = frozenset(("GIT_CONFIG_GLOBAL", "HOME", "XDG_CONFIG_HOME"))
 DOUBLE_QUOTE_ESCAPES = ('"', "\\", "$", "`")
 
 
@@ -68,8 +59,6 @@ def piped_input(command):
 class GitInvocation(NamedTuple):
     verb: str
     arguments: list
-    config_keys: list  # casefolded keys this call overrides for itself, whether set by -c, --config-env or the environment
-    relocated_by: list  # the variables in its environment that move the user-level config git reads
     command: Command  # the command that ran it, with the stdin and substitutions it was given
 
 
@@ -296,36 +285,6 @@ def commands(script, environment=()) -> Iterator[Command]:
                 yield from commands(script_text, run.environment)
 
 
-def config_key(setting):
-    """The key of a `key=value` git config setting; git compares keys without regard to case."""
-    return setting.split("=", 1)[0].casefold()
-
-
-def environment_config_keys(environment):
-    """The config keys git reads out of an environment: GIT_CONFIG_PARAMETERS (the quoted
-    `key=value` entries `git -c` hands to its children) and GIT_CONFIG_KEY_<n>. GIT_CONFIG_COUNT
-    is not consulted: a key past the count reads as set, which can only over-read."""
-    keys = []
-    for assignment in environment:
-        name, _, value = assignment.partition("=")
-        if name == "GIT_CONFIG_PARAMETERS":
-            try:
-                entries = shlex.split(value)
-            except ValueError:
-                entries = value.split()
-            keys += map(config_key, entries)
-        elif GIT_CONFIG_KEY_VARIABLE.fullmatch(name):
-            keys.append(config_key(value))
-    return keys
-
-
-def environment_relocations(environment):
-    """The variables of an environment that move the user-level git config. Their value is not
-    read: what a file holds is not visible from the command's text."""
-    names = (assignment.partition("=")[0] for assignment in environment)
-    return [name for name in names if name in GIT_CONFIG_RELOCATING_VARIABLES]
-
-
 def git_global_options(words):
     """The options a git command gives before its subcommand, as (option, value) pairs, and the
     index of the subcommand. `git commit -C HEAD` has none: that -C is commit's, not git's."""
@@ -339,17 +298,14 @@ def git_global_options(words):
 
 
 def git_invocations(script) -> Iterator[GitInvocation]:
-    """Every git call the script runs: its subcommand, that subcommand's own arguments, the
-    config keys it overrides for itself, and the variables that move the config it reads."""
+    """Every git call the script runs: its subcommand and that subcommand's own arguments."""
     for command in commands(script):
         words = command.words
         if program(words) != "git":
             continue
-        options, index = git_global_options(words)
-        keys = environment_config_keys(command.environment) + [
-            config_key(value) for option, value in options if option in GIT_CONFIG_OPTIONS]
+        _, index = git_global_options(words)
         if index < len(words):
-            yield GitInvocation(words[index], words[index + 1:], keys, environment_relocations(command.environment), command)
+            yield GitInvocation(words[index], words[index + 1:], command)
 
 
 def split_options(arguments, takes_value, takes_attached_value=frozenset()) -> Options:
