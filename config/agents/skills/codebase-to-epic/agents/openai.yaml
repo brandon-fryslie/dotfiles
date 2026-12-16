@@ -1,4 +1,0 @@
-interface:
-  display_name: "Prioritize the Next Epic"
-  short_description: "Find the most valuable consumer improvements and rank them"
-  default_prompt: "Use $codebase-to-epic to decide what would help consumers most, compare the strongest alternatives, and create one top-ranked epic with ordered tickets."
