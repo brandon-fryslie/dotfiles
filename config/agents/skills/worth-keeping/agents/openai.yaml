@@ -1,0 +1,4 @@
+interface:
+  display_name: "What’s Worth Keeping?"
+  short_description: "Reflect on a session or plan for ideas worth keeping"
+  default_prompt: "Use $worth-keeping to read this material and share any brief proposals or understandings worth carrying forward. Nothing is an equally good answer."
