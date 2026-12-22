@@ -14,12 +14,10 @@ Prereq: ensure `gh` is authenticated (for example, run `gh auth login` once), th
 ## 1) Inspect comments needing attention
 - Run scripts/fetch_comments.py which will print out all the comments and review threads on the PR
 
-## 2) Ask the user for clarification
-- Number all the review threads and comments and provide a short summary of what would be required to apply a fix for it
-- Ask the user which numbered comments should be addressed
-
-## 3) If user chooses comments
-- Apply fixes for the selected comments
+## 2) Judge and address the feedback
+- Separate the problem from the proposed fix. Fix concrete bugs in scope even if the fix adds code. On passes 1–2, weigh other improvements against their cost. From pass 3, bug fixes only. Honor the user's explicit choices.
+- Summarize the numbered threads and ask which ones to address when the user hasn't already given that direction.
+- Group selected fixes and verify affected behavior. `NO MAJOR FINDINGS` or no accepted majors ends review of this work, even after edits or handoff. Otherwise re-review only substantial fixes to accepted majors that need independent verification.
 
 Notes:
 - If gh hits auth/rate issues mid-run, prompt the user to re-authenticate with `gh auth login`, then retry.

@@ -137,6 +137,10 @@ Apply these when working in the relevant domain.
 - **Exit codes are contract**: Not just 0/1.
 - **Stdout/stderr have defined semantics**: Parseable vs. human output is intentional.
 </cli>
+## Code reviews
+
+Fix concrete bugs in scope even if the fix adds code. On passes 1–2, weigh other improvements against their cost. From pass 3, bug fixes only. `NO MAJOR FINDINGS` or no accepted majors ends review of this work, even after edits or handoff. Otherwise re-review only substantial fixes to accepted majors that need independent verification.
+
 </context-specific>
 
 <remember>PRIMARY CONSTRAINTS: One source of truth. Single enforcer. One-way dependencies. One type per behavior. Goals must be verifiable.</remember>

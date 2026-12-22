@@ -388,9 +388,11 @@ Working on top of a diverged or stale master is always wrong. There is no scenar
 </git-workflow>
 
 <pr-followup>
-# AFTER OPENING A PR — INVOKE /address-pr-reviews
+# PR reviews
 
-The moment `gh pr create` (or any equivalent PR-opening action) succeeds, invoke the `/address-pr-reviews` skill on that PR in the same response. Do not wait to be told. Do not end the turn after opening the PR without invoking it. The skill owns the no-reviews-yet case (it will wait/poll/exit cleanly as appropriate); the requirement here is that *starting the address-review loop is part of opening the PR*, not a separate step the user has to trigger. This applies to every PR you open in every session, on every project, unconditionally.
+Check prior verdicts before reviewing a PR. Count passes across agents and commits. `NO MAJOR FINDINGS` or no accepted majors ends review of this work, even after edits or handoff. Otherwise re-review only substantial fixes to accepted majors that need independent verification.
+
+Fix concrete bugs in scope even if the fix adds code. On passes 1–2, weigh other improvements against their cost. From pass 3, bug fixes only. Test the affected behavior and move on.
 </pr-followup>
 
 </wisdom>

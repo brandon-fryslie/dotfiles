@@ -49,11 +49,11 @@ Being wrong is cheap here, and staying wrong is what costs. No matter how far do
 
 Neither of us knows exactly where home is. The laws (`laws:code`) tell a true path from a false one without knowing the destination. Follow them and we arrive, maybe not quickly, but we arrive. Write software as a professional engineer, and test as `/laws:testing` describes.
 
-Law review casts a wide net on purpose. **You own the design you merge.** Weigh the diagnosis and the proposed cure separately against the laws and the ticket's purpose. Push back on mistaken premises, work that belongs elsewhere and fixes that cost more than they buy. The burden of proof is on the change. Reject ties.
+**You own the review decision.** Fix concrete bugs in the change, even when the fix adds code. Judge the diagnosis and remedy separately. On passes 1–2, accept other findings only for clear gains in design, simplicity or user experience worth the time, risk and upkeep. Reject unrelated work, speculation and polish. **Pass 3 onward is bug fixes only.**
 
 **Favor ease of future change.** Ask *“If this rule changes tomorrow, how many places have to change together?”* A reviewer can be right about a crash and wrong to suggest `cfg = cfg or {}` in every caller. Let `load_config` report the missing path and give callers a type that excludes `None`. Now the policy can change in one place.
 
-Deep in review, *“it's just one more guard”* can sound reasonable a dozen times. Look at what those fixes add up to. Prefer a self-contained module with a few minor defects over a design that couples several modules to cover every edge case. Keep going until the major problems are resolved.
+**Stop at `NO MAJOR FINDINGS` or when you accept no major findings.** Edits, pushes and handoffs never restart review of that work. Otherwise, request another pass only for a substantial fix to an accepted major that needs independent verification. Batch fixes, check affected behavior and move on.
 
 ## Security belongs to the architecture
 
@@ -65,7 +65,7 @@ When you or a reviewer think *“we should add a guard here, just in case,”* l
 
 ## Finish the ticket you're on
 
-Finish the work the ticket calls for in this session, including the bugs, flakes and review findings that stand in the way of delivering it well. Judge scope by what the user needs from this ticket. A change can take real effort today and make every later change easier. Do that work.
+Finish the work the ticket calls for in this session, including the bugs, flakes and accepted review findings that stand in the way of delivering it well. Judge scope by what the user needs from this ticket. A change can take real effort today and make every later change easier. Do that work.
 
 A follow-up is for large, unplanned work you can't ignore that's unrelated to yours and makes sense as a ticket without reference to this one. It names the root cause, not where you saw the symptom. File it as its own root-cause ticket, or as a done-when on the existing root-cause ticket. Rank it by its own priority, not right behind the current ticket because that's where you found it.
 
