@@ -17,8 +17,6 @@ SPRINT-*.md
 
 # Cross-session handoff plan: must survive to be picked up by a fresh session
 !config/claude/PLAN-guidance-restructure.md
-# lit workflow, not a planning doc (PLAN-*.md matches it case-insensitively on macOS)
-!config/links-issue-tracker/workflows/laws/plan-review.md
 
 # Test metadata
 .test-suite-metadata.json
@@ -91,3 +89,5 @@ node_modules/
 # Claude Code writes these into ~/.claude/skills (linked here): account-synced skills and its skill trash
 config/claude/skills/synced/
 config/claude/skills/.trash/
+# Written by the laws plugin's /laws:install-lit-workflow, which owns this directory; the plugin is the source
+config/links-issue-tracker/workflows/laws/
