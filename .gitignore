@@ -17,6 +17,8 @@ SPRINT-*.md
 
 # Cross-session handoff plan: must survive to be picked up by a fresh session
 !config/claude/PLAN-guidance-restructure.md
+# lit workflow, not a planning doc (PLAN-*.md matches it case-insensitively on macOS)
+!config/links-issue-tracker/workflows/laws/plan-review.md
 
 # Test metadata
 .test-suite-metadata.json
