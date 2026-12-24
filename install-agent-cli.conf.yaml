@@ -15,6 +15,7 @@
     ~/.claude/commands-disabled: config/claude/commands-disabled
     ~/.claude/personal-synced: config/claude/personal-synced
     ~/.claude/skills: config/claude/skills
+    ~/.claude/skills-disabled: config/claude/skills-disabled
     ~/.claude/CLAUDE.md: config/claude/CLAUDE.md
     ~/.claude/CLAUDE_WORKFLOW.md: config/claude/CLAUDE_WORKFLOW.md
     ~/.claude/CLAUDE_FROM_BRANDON.md: config/claude/CLAUDE_FROM_BRANDON.md

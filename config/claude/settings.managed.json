@@ -128,31 +128,6 @@
     "command": "/Users/bmf/.claude/statusline-candybar",
     "refreshInterval": 1
   },
-  "enabledPlugins": {
-    "lit@lit": true,
-    "laws@promptctl": true,
-    "memento@memento": true
-  },
-  "extraKnownMarketplaces": {
-    "lit": {
-      "source": {
-        "source": "github",
-        "repo": "promptctl/links-issue-tracker"
-      }
-    },
-    "promptctl": {
-      "source": {
-        "source": "directory",
-        "path": "/Users/bmf/code/promptctl_laws"
-      }
-    },
-    "memento": {
-      "source": {
-        "source": "github",
-        "repo": "promptctl/memento"
-      }
-    }
-  },
   "enableWorkflows": false,
   "workflowKeywordTriggerEnabled": false,
   "autoMode": {
