@@ -95,34 +95,6 @@
     ],
     "defaultMode": "auto"
   },
-  "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Write|Edit|NotebookEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/bmf/code/dotfiles/config/claude/hooks/guard-tmux-server.sh"
-          }
-        ]
-      }
-    ],
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/bmf/code/dotfiles/config/claude/hooks/guard-tmux-server.sh"
-          },
-          {
-            "type": "command",
-            "command": "/Users/bmf/code/dotfiles/config/claude/hooks/guard-session-url.sh"
-          }
-        ]
-      }
-    ]
-  },
   "statusLine": {
     "type": "command",
     "command": "/Users/bmf/.claude/statusline-candybar",
