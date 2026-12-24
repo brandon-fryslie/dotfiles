@@ -89,5 +89,3 @@ node_modules/
 # Claude Code writes these into ~/.claude/skills (linked here): account-synced skills and its skill trash
 config/claude/skills/synced/
 config/claude/skills/.trash/
-# Written by the laws plugin's /laws:install-lit-workflow, which owns this directory; the plugin is the source
-config/links-issue-tracker/workflows/laws/
